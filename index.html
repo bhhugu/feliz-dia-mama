@@ -6,183 +6,274 @@
 <title>Para Mamá ❤️</title>
 
 <style>
-    *{
-        margin:0;
-        padding:0;
-        box-sizing:border-box;
-        font-family: 'Poppins', sans-serif;
-    }
 
-    body{
-        height:100vh;
-        overflow:hidden;
-        background: linear-gradient(135deg,#ff9ecf,#ff5fa2,#ffdde1);
-        display:flex;
-        justify-content:center;
-        align-items:center;
-        text-align:center;
-        color:white;
-    }
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
 
-    .container{
-        position:relative;
-        z-index:2;
-        background: rgba(255,255,255,0.15);
-        padding:40px;
-        border-radius:25px;
-        backdrop-filter: blur(10px);
-        box-shadow:0 0 30px rgba(0,0,0,0.2);
-        animation: aparecer 2s ease;
-    }
+body{
+    height:100vh;
+    overflow:auto;
+    background: linear-gradient(135deg,#ff69b4,#ffb6c1,#ffdce6);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    padding:20px;
+}
 
-    h1{
-        font-size:3rem;
-        margin-bottom:20px;
-        animation: brillo 2s infinite alternate;
-    }
+.container{
+    position:relative;
+    z-index:2;
+    background: rgba(255,255,255,0.15);
+    padding:40px;
+    border-radius:30px;
+    backdrop-filter: blur(10px);
+    box-shadow:0 0 30px rgba(0,0,0,0.2);
+    max-width:800px;
+    animation: aparecer 2s ease;
+}
 
-    p{
-        font-size:1.3rem;
-        line-height:1.8;
-        max-width:700px;
-    }
+h1{
+    font-size:4rem;
+    margin-bottom:20px;
+    text-shadow:0 0 20px white;
+}
 
-    .corazon{
-        position:absolute;
-        color:#fff;
-        font-size:25px;
-        animation: flotar 8s linear infinite;
-        opacity:0.8;
-    }
+p{
+    font-size:1.5rem;
+    line-height:1.8;
+}
 
-    .flor{
-        position:absolute;
-        font-size:30px;
-        animation: caer 10s linear infinite;
-    }
+.btn{
+    margin-top:30px;
+    padding:18px 40px;
+    border:none;
+    border-radius:40px;
+    background:white;
+    color:#ff4081;
+    font-size:1.2rem;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
 
-    @keyframes flotar{
-        0%{
-            transform:translateY(100vh) scale(0);
-        }
-        100%{
-            transform:translateY(-100vh) scale(1.5);
-        }
-    }
+.btn:hover{
+    transform:scale(1.1);
+}
 
-    @keyframes caer{
-        0%{
-            transform:translateY(-100px) rotate(0deg);
-        }
-        100%{
-            transform:translateY(110vh) rotate(360deg);
-        }
-    }
+.corazon{
+    position:fixed;
+    color:white;
+    animation: flotar linear infinite;
+    z-index:1;
+}
 
-    @keyframes aparecer{
-        from{
-            opacity:0;
-            transform:scale(0.8);
-        }
-        to{
-            opacity:1;
-            transform:scale(1);
-        }
-    }
+.flor{
+    position:fixed;
+    animation: caer linear infinite;
+    z-index:1;
+}
 
-    @keyframes brillo{
-        from{
-            text-shadow:0 0 10px white;
-        }
-        to{
-            text-shadow:0 0 30px #fff;
-        }
+@keyframes flotar{
+    0%{
+        transform:translateY(100vh) scale(0);
+        opacity:1;
     }
+    100%{
+        transform:translateY(-120vh) scale(1.5);
+        opacity:0;
+    }
+}
 
-    .btn{
-        margin-top:30px;
-        padding:15px 35px;
-        border:none;
-        border-radius:40px;
-        background:white;
-        color:#ff4081;
-        font-size:1rem;
-        font-weight:bold;
-        cursor:pointer;
-        transition:0.3s;
+@keyframes caer{
+    0%{
+        transform:translateY(-100px) rotate(0deg);
     }
+    100%{
+        transform:translateY(110vh) rotate(360deg);
+    }
+}
 
-    .btn:hover{
-        transform:scale(1.1);
-        background:#ffe6f0;
+@keyframes aparecer{
+    from{
+        opacity:0;
+        transform:scale(0.8);
     }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+#sorpresa{
+    display:none;
+    margin-top:40px;
+    animation: aparecer 2s ease;
+}
+
+#sorpresa img{
+    width:250px;
+    height:250px;
+    object-fit:cover;
+    border-radius:25px;
+    border:6px solid white;
+    box-shadow:0 0 30px white;
+}
+
+#sorpresa h2{
+    margin-top:20px;
+    font-size:3rem;
+}
+
+#sorpresa p{
+    margin-top:20px;
+}
+
 </style>
 </head>
 
 <body>
 
 <div class="container">
-    <h1>🌸 Feliz Día Mamá 🌸</h1>
 
-    <p>
-        Mamá Yulieth ❤️<br><br>
+<h1>🌸 Feliz Día Mamá 🌸</h1>
 
-        Hoy quiero recordarte lo increíble que eres.
-        Eres una mujer luchadora, fuerte y guerrera,
-        una mamá que nunca se rinde y que siempre
-        está para mí en los momentos buenos y malos.
+<p>
+Mamá Yulieth ❤️<br><br>
 
-        Gracias por cada consejo, cada abrazo,
-        cada sacrificio y cada palabra de apoyo.
+Hoy quiero recordarte lo increíble que eres.
+Eres una mujer luchadora, fuerte y guerrera,
+una mamá que nunca se rinde y que siempre está para mí.
 
-        Eres el corazón de nuestra familia y la persona
-        que más admiro en este mundo.
+Gracias por cada consejo, cada abrazo,
+cada sacrificio y cada palabra de apoyo.
 
-        Nunca olvides lo especial y valiosa que eres para mí.
-        Te amo muchísimo mamá. 💖
-    </p>
+Eres el corazón de nuestra familia
+y la persona que más admiro en este mundo.
 
-    <button class="btn" onclick="alert('Te amo mamá ❤️')">
-        Presióname
-    </button>
+Nunca olvides lo especial y valiosa que eres para mí.
+
+Te amo muchísimo mamá 💖
+</p>
+
+<button class="btn" onclick="mostrarSorpresa()">
+Presióname ❤️
+</button>
+
+<div id="sorpresa">
+
+<img src="mama.jpg">
+
+<h2>💖 Te Amo Mamá 💖</h2>
+
+<p>
+Gracias por ser mi apoyo,
+mi fuerza y mi inspiración todos los días.
+
+No importa lo que pase,
+siempre serás la persona más importante para mí.
+
+Eres una mamá increíble,
+una verdadera guerrera
+y el regalo más bonito que Dios me dio 🌸❤️
+</p>
+
+<audio id="musica">
+<source src="musica.mp3" type="audio/mp3">
+</audio>
+
+</div>
+
 </div>
 
 <script>
-    // Corazones flotando
-    function crearCorazon(){
-        const corazon = document.createElement("div");
-        corazon.classList.add("corazon");
-        corazon.innerHTML = "❤️";
 
-        corazon.style.left = Math.random() * 100 + "vw";
-        corazon.style.animationDuration = (Math.random()*5 + 5) + "s";
+// Corazones flotando
+function crearCorazon(){
 
-        document.body.appendChild(corazon);
+    const corazon = document.createElement("div");
+
+    corazon.classList.add("corazon");
+
+    corazon.innerHTML = "❤️";
+
+    corazon.style.left = Math.random()*100 + "vw";
+
+    corazon.style.fontSize = (Math.random()*20 + 20) + "px";
+
+    corazon.style.animationDuration = (Math.random()*5 + 5) + "s";
+
+    document.body.appendChild(corazon);
+
+    setTimeout(()=>{
+        corazon.remove();
+    },10000);
+}
+
+setInterval(crearCorazon,300);
+
+// Flores cayendo
+function crearFlor(){
+
+    const flor = document.createElement("div");
+
+    flor.classList.add("flor");
+
+    flor.innerHTML = "🌸";
+
+    flor.style.left = Math.random()*100 + "vw";
+
+    flor.style.fontSize = (Math.random()*20 + 20) + "px";
+
+    flor.style.animationDuration = (Math.random()*5 + 5) + "s";
+
+    document.body.appendChild(flor);
+
+    setTimeout(()=>{
+        flor.remove();
+    },10000);
+}
+
+setInterval(crearFlor,500);
+
+// Sorpresa botón
+function mostrarSorpresa(){
+
+    document.getElementById("sorpresa").style.display = "block";
+
+    document.getElementById("musica").play();
+
+    for(let i=0;i<50;i++){
+
+        const explosion = document.createElement("div");
+
+        explosion.innerHTML = "💖";
+
+        explosion.style.position = "fixed";
+
+        explosion.style.left = Math.random()*100 + "vw";
+
+        explosion.style.top = Math.random()*100 + "vh";
+
+        explosion.style.fontSize = "35px";
+
+        explosion.style.zIndex = "999";
+
+        explosion.style.animation = "flotar 4s linear";
+
+        document.body.appendChild(explosion);
 
         setTimeout(()=>{
-            corazon.remove();
-        },10000);
+            explosion.remove();
+        },4000);
     }
+}
 
-    setInterval(crearCorazon, 300);
-
-    // Flores cayendo
-    function crearFlor(){
-        const flor = document.createElement("div");
-        flor.classList.add("flor");
-        flor.innerHTML = "🌸";
-
-        flor.style.left = Math.random() * 100 + "vw";
-        flor.style.animationDuration = (Math.random()*5 + 5) + "s";
-
-        document.body.appendChild(flor);
-
-        setTimeout(()=>{
-            flor.remove();
-        },10000);
-    }
-
-    setInterval(crearFlor, 500);
 </script>
 
 </body>
