@@ -15,7 +15,7 @@
 }
 
 body{
-    height:100vh;
+    min-height:100vh;
     overflow:auto;
     background: linear-gradient(135deg,#ff69b4,#ffb6c1,#ffdce6);
     display:flex;
@@ -30,33 +30,35 @@ body{
     position:relative;
     z-index:2;
     background: rgba(255,255,255,0.15);
-    padding:40px;
+    padding:clamp(20px, 5vw, 40px);
     border-radius:30px;
     backdrop-filter: blur(10px);
     box-shadow:0 0 30px rgba(0,0,0,0.2);
     max-width:800px;
+    width:100%;
     animation: aparecer 2s ease;
 }
 
 h1{
-    font-size:4rem;
+    font-size:clamp(2rem, 8vw, 4rem);
     margin-bottom:20px;
     text-shadow:0 0 20px white;
+    line-height:1.2;
 }
 
 p{
-    font-size:1.5rem;
+    font-size:clamp(1rem, 4vw, 1.5rem);
     line-height:1.8;
 }
 
 .btn{
     margin-top:30px;
-    padding:18px 40px;
+    padding:clamp(12px, 3vw, 18px) clamp(24px, 6vw, 40px);
     border:none;
     border-radius:40px;
     background:white;
     color:#ff4081;
-    font-size:1.2rem;
+    font-size:clamp(1rem, 3.5vw, 1.2rem);
     font-weight:bold;
     cursor:pointer;
     transition:0.3s;
@@ -117,8 +119,8 @@ p{
 }
 
 #sorpresa img{
-    width:250px;
-    height:250px;
+    width:clamp(150px, 50vw, 250px);
+    height:clamp(150px, 50vw, 250px);
     object-fit:cover;
     border-radius:25px;
     border:6px solid white;
@@ -127,7 +129,8 @@ p{
 
 #sorpresa h2{
     margin-top:20px;
-    font-size:3rem;
+    font-size:clamp(1.8rem, 7vw, 3rem);
+    line-height:1.2;
 }
 
 #sorpresa p{
@@ -193,84 +196,46 @@ y el regalo más bonito que Dios me dio 🌸❤️
 
 <script>
 
-// Corazones flotando
 function crearCorazon(){
-
     const corazon = document.createElement("div");
-
     corazon.classList.add("corazon");
-
     corazon.innerHTML = "❤️";
-
     corazon.style.left = Math.random()*100 + "vw";
-
     corazon.style.fontSize = (Math.random()*20 + 20) + "px";
-
     corazon.style.animationDuration = (Math.random()*5 + 5) + "s";
-
     document.body.appendChild(corazon);
-
-    setTimeout(()=>{
-        corazon.remove();
-    },10000);
+    setTimeout(()=>{ corazon.remove(); },10000);
 }
 
 setInterval(crearCorazon,300);
 
-// Flores cayendo
 function crearFlor(){
-
     const flor = document.createElement("div");
-
     flor.classList.add("flor");
-
     flor.innerHTML = "🌸";
-
     flor.style.left = Math.random()*100 + "vw";
-
     flor.style.fontSize = (Math.random()*20 + 20) + "px";
-
     flor.style.animationDuration = (Math.random()*5 + 5) + "s";
-
     document.body.appendChild(flor);
-
-    setTimeout(()=>{
-        flor.remove();
-    },10000);
+    setTimeout(()=>{ flor.remove(); },10000);
 }
 
 setInterval(crearFlor,500);
 
-// Sorpresa botón
 function mostrarSorpresa(){
-
     document.getElementById("sorpresa").style.display = "block";
-
     document.getElementById("musica").play();
-
     for(let i=0;i<50;i++){
-
         const explosion = document.createElement("div");
-
         explosion.innerHTML = "💖";
-
         explosion.style.position = "fixed";
-
         explosion.style.left = Math.random()*100 + "vw";
-
         explosion.style.top = Math.random()*100 + "vh";
-
         explosion.style.fontSize = "35px";
-
         explosion.style.zIndex = "999";
-
         explosion.style.animation = "flotar 4s linear";
-
         document.body.appendChild(explosion);
-
-        setTimeout(()=>{
-            explosion.remove();
-        },4000);
+        setTimeout(()=>{ explosion.remove(); },4000);
     }
 }
 
